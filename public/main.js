@@ -5,7 +5,10 @@ const save=()=>{try{localStorage.setItem('pg1',JSON.stringify(sv))}catch(e){}};
 sv.me=byId[sv.me]?sv.me:'bakso';sv.op=byId[sv.op]?sv.op:'jamu';sv.lv=sv.lv||'mudah';sv.fd=sv.fd||'rumput';sv.cu=sv.cu||'sore';sv.gq=sv.gq||'auto';
 // ---------- ukuran panggung (selalu mendatar; di HP tegak panggung diputar)
 let W=960,H=540,rot=false,U=15;const coarse=matchMedia('(pointer:coarse)').matches;let touch=coarse;stage.classList.toggle('touch',touch);
-const rnd=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});rnd.shadowMap.enabled=true;rnd.shadowMap.type=T.PCFShadowMap;
+let rnd;try{rnd=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}catch(e){
+ // perangkat tanpa WebGL: beri tahu, jangan biarkan layar kosong
+ stage.style.cssText='inset:0;transform:none;display:grid;place-items:center;padding:24px;background:#2a1216';stage.innerHTML='<div style="max-width:30em;text-align:center"><h1 style="font-size:2.4em;margin-bottom:.5em">Piala Gerobak</h1><p style="font-size:1.1em">Browser ini belum bisa menampilkan grafis 3D. Coba buka dengan Chrome, Edge, atau Safari versi terbaru, dan pastikan akselerasi hardware menyala.</p></div>';throw e}
+rnd.shadowMap.enabled=true;rnd.shadowMap.type=T.PCFShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,16/9,.5,400);let dpr=1,lvl=0;
 const LV=[1.75,1.25,1,.75];
 function fit(){const w=innerWidth,h=innerHeight;rot=touch&&h>w*1.05;let a=rot?h:w,b=rot?w:h;if(!rot){if(a/b<1.5)b=Math.round(a/1.6);}if(a/b>2.4)a=Math.round(b*2.4);W=a;H=b;U=Math.min(W/64,H/36);
