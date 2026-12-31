@@ -1,0 +1,11 @@
+{
+  "name": "piala-gerobak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game sepak bola 3D antar tukang jajanan dengan main online 1 lawan 1",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}
