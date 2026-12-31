@@ -1,4 +1,4 @@
-// Server Piala Gerobak untuk Cloudflare Workers. Satu Durable Object = satu ruang berisi dua pemain.
+// Server Piala Gerobak untuk Cloudflare Workers. Satu Durable Object = satu ruang: 2 pemain di ruang umum, 4 di ruang berkode.
 // Data pertandingan hanya diteruskan ke lawan, tidak ada yang disimpan.
 import { DurableObject } from 'cloudflare:workers';
 const UMUM = 40, MAKS = 6000;
@@ -53,9 +53,9 @@ export class Ruang extends DurableObject {
   }
   async pesan() { return this.orang().length; }
 
-  async fetch() {
-    const lain = this.orang();
-    if (lain.length > 1) return new Response('penuh', { status: 409 });
+  async fetch(req) {
+    const lain = this.orang(), kode = (new URL(req.url).searchParams.get('kode') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (lain.length >= (kode === 'umum' ? 2 : 4)) return new Response('penuh', { status: 409 });
     const [klien, w] = Object.values(new WebSocketPair());
     const id = crypto.randomUUID().slice(0, 8);
     const urut = Math.max(Date.now(), ...lain.map(o => o.deserializeAttachment().urut + 1));

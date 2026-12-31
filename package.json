@@ -1,8 +1,8 @@
 {
   "name": "piala-gerobak",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Game sepak bola 3D antar tukang jajanan dengan main online 1 lawan 1",
+  "description": "Game sepak bola 3D antar tukang jajanan dengan main online sampai 4 orang",
   "main": "server.js",
   "scripts": { "start": "node server.js", "dev": "wrangler dev", "deploy": "wrangler deploy" },
   "engines": { "node": ">=18" },
